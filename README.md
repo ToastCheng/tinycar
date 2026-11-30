@@ -14,6 +14,7 @@ Host ◄────────────► ESP32-S3 ──PWM(ENA/ENB)─�
 
 - 速度：LEDC PWM，5 kHz、10-bit 解析度，輸出到 L298N 的 ENA / ENB
 - 方向：GPIO 控制 L298N 的 IN1/IN2（馬達 A）、IN3/IN4（馬達 B）
+- Host console：走原生 USB（USB Serial/JTAG），不接任何 UART 腳位即可下指令
 - L298N 的 12V/5V/GND 請依馬達規格接線，ESP32-S3 與 L298N 必須共地
 
 ### 預設腳位
