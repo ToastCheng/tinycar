@@ -14,16 +14,16 @@ static const char *TAG = "tiny_car";
 
 /* ---------------------------------------------------------------------------
  * Pin map (ESP32-S3, L298N)
- *   Motor A (left):  ENA = GPIO4 (PWM), IN1 = GPIO5,  IN2 = GPIO6
- *   Motor B (right): ENB = GPIO7 (PWM), IN3 = GPIO15, IN4 = GPIO16
+ *   Motor A (left):  ENA = GPIO4 (PWM), IN1 = GPIO5, IN2 = GPIO6
+ *   Motor B (right): ENB = GPIO7 (PWM), IN3 = GPIO8, IN4 = GPIO9
  * ------------------------------------------------------------------------- */
 #define MOTOR_A_EN    GPIO_NUM_4
 #define MOTOR_A_IN1   GPIO_NUM_5
 #define MOTOR_A_IN2   GPIO_NUM_6
 
 #define MOTOR_B_EN    GPIO_NUM_7
-#define MOTOR_B_IN1   GPIO_NUM_15
-#define MOTOR_B_IN2   GPIO_NUM_16
+#define MOTOR_B_IN1   GPIO_NUM_8
+#define MOTOR_B_IN2   GPIO_NUM_9
 
 static motor_t s_motor_a;
 static motor_t s_motor_b;

@@ -24,10 +24,10 @@ Host ◄────────────► ESP32-S3 ──PWM(ENA/ENB)─�
 | IN1            | 5    |
 | IN2            | 6    |
 | ENB (馬達 B PWM) | 7    |
-| IN3            | 15   |
-| IN4            | 16   |
+| IN3            | 8    |
+| IN4            | 9    |
 
-腳位定義在 `main/main.c` 上方的 `#define`，可依實際接線修改（請避開 GPIO19/20（USB）、GPIO26–32（flash）與 strapping pins）。
+腳位定義在 `main/main.c` 上方的 `#define`，可依實際接線修改（可用範圍：GPIO0–9、21、44；請避開 strapping pins GPIO0/3，GPIO44 預設是 UART0 RXD）。GPIO21 與 GPIO44 目前保留未用。
 
 ## 指令協定
 
