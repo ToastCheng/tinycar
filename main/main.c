@@ -6,6 +6,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/ledc.h"
+#include "driver/usb_serial_jtag.h"
+#include "esp_vfs_dev.h"
 #include "esp_log.h"
 
 #include "motor.h"
@@ -101,21 +103,54 @@ static void handle_command(char *line)
 static void console_task(void *arg)
 {
     char line[64];
+    size_t len = 0;
+
     print_help();
-    printf("tiny_car ready\n");
+    printf("tiny_car ready\n> ");
     while (1) {
-        if (fgets(line, sizeof(line), stdin) != NULL) {
-            handle_command(line);
-        } else {
-            /* clear error state (e.g. after ^D) and keep going */
+        int c = getchar();
+        if (c == EOF) {
             clearerr(stdin);
             vTaskDelay(pdMS_TO_TICKS(10));
+            continue;
         }
+        if (c == '\r' || c == '\n') {
+            if (len == 0) {
+                continue;    /* empty line or the second half of CRLF */
+            }
+            putchar('\n');
+            line[len] = '\0';
+            handle_command(line);
+            len = 0;
+            printf("> ");
+            fflush(stdout);
+        } else if (c == '\b' || c == 0x7f) {
+            if (len > 0) {
+                len--;
+                printf("\b \b");
+                fflush(stdout);
+            }
+        } else if (len < sizeof(line) - 1) {
+            line[len++] = (char)c;
+            putchar(c);
+            fflush(stdout);
+        }
+        /* line full: drop extra characters until Enter */
     }
 }
 
 void app_main(void)
 {
+    /* Switch the USB-Serial-JTAG console to the buffered driver: without this
+     * the vfs does raw non-blocking FIFO reads and stdio (fgets/getchar)
+     * sees spurious EOFs, delivering partial lines instead of blocking
+     * until a full line arrives. */
+    usb_serial_jtag_driver_config_t usj_cfg = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usj_cfg));
+    esp_vfs_usb_serial_jtag_use_driver();
+
+    setvbuf(stdout, NULL, _IONBF, 0);
+
     pwm_timer_init();
     motor_init(&s_motor_a, MOTOR_A_IN1, MOTOR_A_IN2, MOTOR_A_EN, LEDC_CHANNEL_0);
     motor_init(&s_motor_b, MOTOR_B_IN1, MOTOR_B_IN2, MOTOR_B_EN, LEDC_CHANNEL_1);
