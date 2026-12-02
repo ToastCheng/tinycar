@@ -32,7 +32,7 @@ TURN_GAIN = 0.6          # how strongly the stick X axis steers
 
 AXIS_STEER = 0           # left stick X
 AXIS_THROTTLE = 1        # left stick Y (up is negative on most controllers)
-BRAKE_BUTTONS = {0, 4, 5}  # cross (DualSense), L1, R1; adjust for your gamepad
+BRAKE_BUTTONS = {1}      # Joy-Con: button 1 (from gamepad_test.py output)
 
 
 def apply_deadzone(v):
